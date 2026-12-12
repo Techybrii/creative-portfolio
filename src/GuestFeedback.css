@@ -1,0 +1,226 @@
+.feedback-postcard {
+    width: min(650px, 100%);
+    margin: 55px auto 0;
+    padding: 45px;
+    box-sizing: border-box;
+    background: #f5ebdd;
+    color: #481722;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px #0003;
+    animation: postcard-appear 0.6s ease both;
+}
+
+@keyframes postcard-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback-heading {
+    text-align: center;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #48172225;
+}
+
+.feedback-heading>span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.feedback-heading h2,
+.feedback-success h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    margin: 15px 0;
+    color: #481722;
+}
+
+.feedback-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.feedback-form>label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.feedback-form input[type="text"],
+.feedback-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fffaf2;
+    border: 1px solid #48172225;
+    border-radius: 18px;
+    padding: 16px;
+    color: #481722;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+    border-color: #481722;
+}
+
+.feedback-form textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.7;
+}
+
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder {
+    color: #48172280;
+}
+
+.feedback-stars {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 5px 0 15px;
+}
+
+.feedback-stars .star {
+    background: transparent;
+    border: none;
+    color: #481722;
+    font-size: 36px;
+    padding: 3px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.feedback-stars .star:hover {
+    transform: scale(1.2);
+}
+
+.feedback-character-count {
+    font-size: 11px;
+    text-align: right;
+    opacity: 0.6;
+}
+
+.feedback-photo-consent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #48172208;
+    border-radius: 15px;
+}
+
+.feedback-photo-consent input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #481722;
+    cursor: pointer;
+}
+
+.feedback-photo-consent span {
+    font-size: 12px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.feedback-privacy {
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+    opacity: 0.75;
+    margin: 8px 0;
+}
+
+.feedback-send {
+    width: 100%;
+    border: none;
+    border-radius: 100px;
+    padding: 17px 25px;
+    background: #481722;
+    color: #f5ebdd;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.feedback-send:hover {
+    background: #632536;
+    transform: translateY(-2px);
+}
+
+.feedback-signature {
+    font-family: "Great Vibes", cursive;
+    font-size: 34px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.feedback-success {
+    text-align: center;
+    padding: 60px 35px;
+}
+
+.feedback-heart {
+    display: block;
+    font-size: 75px;
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.feedback-success p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.feedback-success .feedback-send {
+    margin-top: 25px;
+}
+
+.feedback-test-notice {
+    font-size: 11px;
+    text-align: center;
+    opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+    .feedback-postcard {
+        padding: 30px 22px;
+        border-radius: 25px;
+    }
+
+    .feedback-stars {
+        gap: 8px;
+    }
+
+    .feedback-stars .star {
+        font-size: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feedback-postcard {
+        animation: none;
+    }
+}

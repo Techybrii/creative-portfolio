@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+.fan-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #777C4E;
+}
+
+.olive-background {
+    position: absolute;
+    inset: 0;
+    background: #777C4E;
+    pointer-events: none;
+}
+
+.olive-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.25) 0.6px,
+            transparent 0.6px);
+    background-size: 5px 5px;
+}
+
+.fan-scene {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.fan-object {
+    width: min(600px, 88vw);
+    flex-shrink: 0;
+    transform-origin: center bottom;
+    will-change: transform;
+}
+
+.fan-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.welcome-lettering {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.fan-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-weight: 400;
+    color: #F5EBDD !important;
+    text-align: center;
+    transform: none !important;
+}
+
+.bri-dotted-svg {
+    display: block;
+    width: min(540px, 86vw);
+    height: auto;
+    margin: -12px auto -42px;
+    overflow: visible;
+    color: #F5EBDD !important;
+}
+
+.creative-script {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 6vw, 70px);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #F5EBDD !important;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .fan-scene {
+        padding: 16px;
+    }
+
+    .fan-object {
+        width: 92vw;
+    }
+
+    .bri-dotted-svg {
+        width: 88vw;
+        margin-bottom: -25px;
+    }
+
+    .creative-script {
+        font-size: clamp(36px, 8vw, 50px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fan-object,
+    .bri-dotted-svg,
+    .creative-script {
+        will-change: auto;
+    }
+}

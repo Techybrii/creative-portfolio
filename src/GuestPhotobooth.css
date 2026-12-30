@@ -1,9 +1,6 @@
 .guest-booth {
     padding: 90px 6%;
-    background:
-        linear-gradient(rgba(35, 5, 12, 0.25),
-            rgba(35, 5, 12, 0.25)),
-        url("/photobooth/carpet.jpg") center / cover;
+    background: transparent;
     color: #f5ebdd;
 }
 
@@ -15,17 +12,19 @@
 .guest-heading span {
     font-size: 11px;
     letter-spacing: 3px;
+    color: #b7d2f2;
 }
 
 .guest-heading h2 {
     font-family: "Playfair Display", serif;
     font-size: clamp(42px, 6vw, 78px);
     margin: 15px 0;
+    color: #f5ebdd;
 }
 
 .guest-heading p {
     font-size: 16px;
-    opacity: 0.8;
+    color: rgba(245, 235, 221, 0.8);
 }
 
 .guest-booth-layout {
@@ -40,17 +39,21 @@
 .guest-camera-panel {
     padding: 20px;
     border-radius: 30px;
-    background: #f5ebdd;
-    color: #481722;
-    box-shadow: 0 20px 50px #0004;
+    background: rgba(16, 26, 44, 0.56);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(245, 235, 221, 0.16);
+    color: #f5ebdd;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
 }
 
 .guest-camera-screen {
     position: relative;
     aspect-ratio: 4 / 3;
-    background: #201c1b;
+    background: #0b1322;
     border-radius: 20px;
     overflow: hidden;
+    border: 1px solid rgba(245, 235, 221, 0.12);
 }
 
 .guest-camera-screen video {
@@ -68,7 +71,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #201c1b;
+    background: rgba(11, 19, 34, 0.85);
     color: #f5ebdd;
     gap: 12px;
 }
@@ -84,14 +87,14 @@
     place-items: center;
     font-size: 100px;
     font-weight: 700;
-    color: white;
-    background: #0003;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.32);
 }
 
 .guest-flash {
     position: absolute;
     inset: 0;
-    background: white;
+    background: #ffffff;
 }
 
 .guest-photo-indicators {
@@ -104,15 +107,17 @@
 .guest-photo-indicators span {
     width: 30px;
     height: 30px;
-    border: 1px solid #481722;
+    border: 1px solid rgba(245, 235, 221, 0.45);
     border-radius: 50%;
     display: grid;
     place-items: center;
     font-size: 12px;
+    color: #f5ebdd;
 }
 
 .guest-photo-indicators .captured {
-    background: #481722;
+    background: rgba(245, 235, 221, 0.24);
+    border-color: #f5ebdd;
     color: #f5ebdd;
 }
 
@@ -125,18 +130,23 @@
 
 .guest-controls button,
 .guest-feedback-placeholder button {
-    background: #481722;
+    background: rgba(245, 235, 221, 0.16);
     color: #f5ebdd;
+    border: 1px solid rgba(245, 235, 221, 0.32);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: 14px 25px;
-    border: none;
     border-radius: 100px;
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform 0.2s, background 0.2s;
 }
 
-.guest-controls button:hover:not(:disabled) {
+.guest-controls button:hover:not(:disabled),
+.guest-feedback-placeholder button:hover {
+    background: rgba(245, 235, 221, 0.28);
     transform: translateY(-2px);
 }
 
@@ -151,10 +161,14 @@
     margin: 20px auto 0;
     background: none;
     border: none;
-    color: #481722;
+    color: rgba(245, 235, 221, 0.8);
     text-decoration: underline;
     cursor: pointer;
     font-size: 13px;
+}
+
+.guest-skip:hover:not(:disabled) {
+    color: #f5ebdd;
 }
 
 .guest-privacy,
@@ -163,6 +177,7 @@
     line-height: 1.5;
     text-align: center;
     margin-top: 15px;
+    color: rgba(245, 235, 221, 0.72);
 }
 
 .guest-machine {
@@ -170,6 +185,7 @@
     width: min(350px, 100%);
     margin: auto;
     isolation: isolate;
+    filter: drop-shadow(15px 22px 24px rgba(0, 0, 0, 0.5));
 }
 
 .guest-machine-back {
@@ -233,9 +249,13 @@
     margin: 50px auto 0;
     padding: 30px;
     border-radius: 25px;
-    background: #f5ebdd;
-    color: #481722;
+    background: rgba(16, 26, 44, 0.56);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(245, 235, 221, 0.16);
+    color: #f5ebdd;
     text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 }
 
 .guest-feedback-placeholder button {
@@ -267,18 +287,21 @@
     display: block;
     margin: 30px auto 0;
     padding: 16px 28px;
-    border: 1px solid #f5ebdd;
+    border: 1px solid rgba(245, 235, 221, 0.34);
     border-radius: 100px;
-    background: transparent;
+    background: rgba(245, 235, 221, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     color: #f5ebdd;
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .guest-download:hover {
-    background: #f5ebdd;
-    color: #481722;
+    background: rgba(245, 235, 221, 0.28);
+    color: #ffffff;
     transform: translateY(-3px);
 }

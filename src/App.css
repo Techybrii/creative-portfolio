@@ -19,7 +19,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--wine-dark);
+  background:
+    linear-gradient(180deg, rgba(6, 10, 20, 0.34), rgba(6, 10, 20, 0.56)),
+    url('/night/starry-sky-dark.jpg') center top / cover fixed no-repeat;
   color: var(--cream);
   font-family: 'DM Sans', sans-serif;
 }
@@ -40,8 +42,22 @@ a:focus-visible {
 }
 
 .site {
+  position: relative;
   width: 100%;
+  min-height: 100vh;
   overflow: clip;
+  background: transparent;
+}
+
+.site::before {
+  display: none;
+}
+
+.site>*,
+main>section,
+footer {
+  position: relative;
+  z-index: 1;
 }
 
 h1,
@@ -88,13 +104,13 @@ h3 {
   opacity: 0.6;
 }
 
-/* REAL BURGUNDY CARPET */
+/* HERO PHOTOBOOTH */
 
 .hero-scroll-stage {
   position: relative;
   height: 210vh;
   min-height: 1200px;
-  background: var(--wine);
+  background: transparent;
 }
 
 .hero-sticky {
@@ -106,15 +122,7 @@ h3 {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-
-  background-image:
-    linear-gradient(110deg,
-      rgba(30, 3, 9, 0.12),
-      rgba(30, 3, 9, 0.22)),
-    url('/photobooth/carpet.jpg');
-
-  background-size: cover;
-  background-position: center;
+  background: transparent;
 }
 
 .hero-inner {
@@ -140,9 +148,8 @@ h3 {
   position: relative;
   isolation: isolate;
   width: min(350px, 100%, 43vh);
-  filter: drop-shadow(15px 22px 20px rgba(15, 0, 4, 0.35));
+  filter: drop-shadow(15px 22px 24px rgba(0, 0, 0, 0.5));
 
-  /* Printing alignment */
   --slot-top: 19%;
   --tray-bottom: 17%;
   --strip-width: 40%;
@@ -247,7 +254,7 @@ h3 {
 
 .hero-copy p {
   max-width: 390px;
-  color: #f0ddd5;
+  color: rgba(245, 235, 221, 0.82);
   font-size: 16px;
   line-height: 1.75;
   margin-bottom: 32px;
@@ -260,8 +267,11 @@ h3 {
   gap: 36px;
   padding: 17px 26px;
   border-radius: 100px;
-  background: var(--cream);
-  color: var(--wine);
+  background: rgba(245, 235, 221, 0.14);
+  color: var(--cream);
+  border: 1px solid rgba(245, 235, 221, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-size: 14px;
   font-weight: 700;
   transition: transform 0.25s, background 0.25s;
@@ -269,7 +279,7 @@ h3 {
 
 .hero-main-button:hover {
   transform: translateY(-3px);
-  background: #fff;
+  background: rgba(245, 235, 221, 0.26);
 }
 
 .scroll-cue {
@@ -309,13 +319,13 @@ h3 {
   position: relative;
   z-index: 5;
   padding: 105px max(6%, calc((100vw - 1160px) / 2));
-  background: #f4ede6;
-  color: var(--ink);
+  background: transparent;
+  color: var(--cream);
 }
 
 .section-label {
   display: inline-block;
-  color: #966b65;
+  color: #b7d2f2;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
@@ -327,27 +337,31 @@ h3 {
 
 .section-heading h2 {
   margin: 12px 0;
-  color: var(--wine);
+  color: var(--cream);
   font-size: clamp(38px, 5vw, 60px);
   font-weight: 600;
 }
 
-/* FOODRESCUE */
+/* FOODRESCUE & SHARED CASE STUDY GLASSMORPHISM */
 
 .food-feature {
-  background: #e5eadc;
-  color: #344d38;
+  background: rgba(16, 26, 44, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 235, 221, 0.14);
+  color: var(--cream);
   padding: 32px;
   border-radius: 30px;
   margin-bottom: 55px;
   overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
 .food-feature-top {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #5c7561;
+  color: rgba(245, 235, 221, 0.68);
   font-size: 10px;
   letter-spacing: 1.5px;
   font-weight: 700;
@@ -356,60 +370,69 @@ h3 {
 .food-feature-layout {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
-  gap: 35px;
+  gap: 24px;
   align-items: center;
-  min-height: 470px;
+  min-height: 440px;
 }
 
 .food-feature-copy {
   position: relative;
   z-index: 2;
-  padding: 30px 0;
+  padding: 12px 0;
 }
 
 .food-feature-logo {
   display: block;
-  width: 110px;
-  height: 110px;
+  width: 155px;
+  height: 155px;
   object-fit: contain;
-  margin-bottom: 22px;
-  transform: scale(1.3);
+  margin-bottom: 4px;
+  background: transparent;
+  filter: none;
 }
 
 .food-feature-copy h3 {
-  font-size: clamp(39px, 4.5vw, 62px);
-  font-weight: 500;
+  font-size: clamp(48px, 5.5vw, 72px);
+  font-weight: 700;
   letter-spacing: -2px;
-  margin-bottom: 12px;
+  line-height: 1.1;
+  margin: 0 0 14px;
+  color: var(--cream);
 }
 
 .food-feature-lead {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  font-style: italic;
-  margin-bottom: 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 16px;
+  color: var(--cream);
 }
 
 .food-feature-description {
-  max-width: 430px;
-  color: #536d59;
-  font-size: 14px;
-  line-height: 1.85;
+  max-width: 490px;
+  color: rgba(245, 235, 221, 0.78);
+  font-size: 17px;
+  line-height: 1.65;
+  margin-bottom: 18px;
 }
 
 .food-tech {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 24px 0;
+  margin: 18px 0 22px;
 }
 
 .food-tech span {
-  padding: 8px 13px;
+  padding: 9px 15px;
   border-radius: 100px;
-  background: #f7f6ec;
-  font-size: 11px;
-  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .food-explore-button {
@@ -417,19 +440,21 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  padding: 15px 23px;
-  border: none;
+  padding: 16px 25px;
+  border: 1px solid rgba(245, 235, 221, 0.32);
   border-radius: 100px;
-  background: #344d38;
-  color: #fff;
-  font-size: 13px;
+  background: rgba(245, 235, 221, 0.14);
+  color: var(--cream);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
 
 .food-explore-button:hover {
-  background: #243a2a;
+  background: rgba(245, 235, 221, 0.26);
   transform: translateY(-2px);
 }
 
@@ -443,18 +468,19 @@ h3 {
   position: absolute;
   width: 170px;
   height: 360px;
-  border: 6px solid #344d38;
+  border: 6px solid rgba(245, 235, 221, 0.28);
   border-radius: 27px;
-  background: white;
+  background: #0d1626;
   overflow: hidden;
-  box-shadow: 0 20px 35px #344d3830;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
 .food-phone img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: cover;
+  object-position: top;
 }
 
 .food-phone-left {
@@ -478,12 +504,12 @@ h3 {
   z-index: 2;
 }
 
-/* FOODRESCUE CASE STUDY */
+/* CASE STUDY DETAILS */
 
 .food-case-study {
   padding-top: 55px;
   margin-top: 35px;
-  border-top: 1px solid #b9c8b4;
+  border-top: 1px solid rgba(245, 235, 221, 0.16);
   animation: revealCase 0.4s ease-out;
 }
 
@@ -510,10 +536,11 @@ h3 {
   margin: 15px 0;
   font-size: clamp(30px, 4vw, 45px);
   font-weight: 500;
+  color: var(--cream);
 }
 
 .food-case-intro p {
-  color: #536d59;
+  color: rgba(245, 235, 221, 0.78);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -531,11 +558,12 @@ h3 {
   gap: 10px;
   padding: 22px;
   border-radius: 19px;
-  background: #f7f6ec;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .food-case-facts span {
-  color: #64816b;
+  color: #b7d2f2;
   font-size: 10px;
   letter-spacing: 1.3px;
 }
@@ -543,6 +571,7 @@ h3 {
 .food-case-facts strong {
   font-size: 13px;
   line-height: 1.6;
+  color: var(--cream);
 }
 
 .food-journey-heading {
@@ -560,18 +589,19 @@ h3 {
 
 .food-journey-filters button {
   padding: 11px 19px;
-  border: 1px solid #a9bba3;
+  border: 1px solid rgba(245, 235, 221, 0.28);
   border-radius: 100px;
   background: transparent;
-  color: #344d38;
+  color: var(--cream);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .food-journey-filters button.active {
-  background: #344d38;
-  color: white;
+  background: rgba(245, 235, 221, 0.2);
+  color: var(--cream);
+  border-color: rgba(245, 235, 221, 0.5);
 }
 
 .food-gallery {
@@ -581,7 +611,8 @@ h3 {
   align-items: center;
   padding: 35px;
   border-radius: 25px;
-  background: #f7f6ec;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .food-gallery-preview {
@@ -593,37 +624,38 @@ h3 {
 }
 
 .food-gallery-phone {
-  width: min(230px, 100%);
+  width: min(250px, 100%);
   min-width: 0;
   aspect-ratio: 370 / 800;
-  border: 7px solid #344d38;
+  border: 7px solid rgba(245, 235, 221, 0.28);
   border-radius: 29px;
   overflow: hidden;
-  background: white;
-  box-shadow: 0 15px 35px #344d3820;
+  background: #0d1626;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .food-gallery-phone img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: cover;
+  object-position: top;
 }
 
 .food-gallery-arrow {
   flex-shrink: 0;
   width: 42px;
   height: 42px;
-  border: none;
+  border: 1px solid rgba(245, 235, 221, 0.24);
   border-radius: 50%;
-  background: #dce5d5;
-  color: #344d38;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cream);
   font-size: 22px;
   cursor: pointer;
 }
 
 .food-gallery-arrow:hover {
-  background: #fbe885;
+  background: rgba(245, 235, 221, 0.24);
 }
 
 .food-gallery-count {
@@ -631,14 +663,15 @@ h3 {
   margin-bottom: 20px;
   font-family: 'Playfair Display', serif;
   font-size: 36px;
-  color: #9aac99;
+  color: rgba(245, 235, 221, 0.45);
 }
 
 .food-gallery-role {
   display: inline-block;
   padding: 8px 13px;
   border-radius: 100px;
-  background: #e1e9d9;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cream);
   font-size: 11px;
   font-weight: 700;
 }
@@ -647,10 +680,11 @@ h3 {
   margin: 18px 0;
   font-family: 'Playfair Display', serif;
   font-size: clamp(27px, 3vw, 39px);
+  color: var(--cream);
 }
 
 .food-gallery-info p {
-  color: #64816b;
+  color: rgba(245, 235, 221, 0.78);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -668,14 +702,14 @@ h3 {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: #b8c9b4;
+  background: rgba(245, 235, 221, 0.3);
   cursor: pointer;
 }
 
 .food-gallery-dots button.active {
   width: 25px;
   border-radius: 100px;
-  background: #344d38;
+  background: var(--cream);
 }
 
 .food-process {
@@ -692,25 +726,45 @@ h3 {
 .food-process-step {
   padding: 20px 15px;
   border-radius: 18px;
-  background: #f7f6ec;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .food-process-step>span {
   font-family: 'Playfair Display', serif;
   font-size: 29px;
-  color: #aabb9f;
+  color: rgba(245, 235, 221, 0.48);
 }
 
 .food-process-step h4 {
   margin: 15px 0 8px;
   font-size: 14px;
+  color: var(--cream);
 }
 
 .food-process-step p {
   margin: 0;
-  color: #64816b;
+  color: rgba(245, 235, 221, 0.72);
   font-size: 12px;
   line-height: 1.7;
+}
+
+/* RSU-ORBIT — LARGER WALKTHROUGH PHONE */
+
+.orbit-feature {
+  background:
+    linear-gradient(145deg, rgba(16, 30, 56, 0.64), rgba(10, 20, 38, 0.56)),
+    url('/night/starry-sky-blue.jpg') center / cover no-repeat;
+}
+
+.orbit-feature .food-gallery {
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 36px;
+}
+
+.orbit-feature .food-gallery-phone {
+  width: min(300px, 100%);
+  border-radius: 34px;
 }
 
 /* OTHER PROJECTS */
@@ -729,16 +783,12 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.campus .project-art {
-  background: #e1c7c4;
-  color: #59253c;
-}
-
-.playground .project-art {
-  background: #d7cad9;
-  color: #593951;
+  background: rgba(16, 26, 44, 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 235, 221, 0.14);
+  color: var(--cream);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
 }
 
 .art-center {
@@ -756,7 +806,7 @@ h3 {
 }
 
 .project-category {
-  color: #956d72;
+  color: #b7d2f2;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -764,70 +814,21 @@ h3 {
 
 .project-info h3 {
   margin: 10px 0;
-  color: var(--wine);
+  color: var(--cream);
   font-size: 26px;
 }
 
 .project-info p {
-  color: #78676b;
+  color: rgba(245, 235, 221, 0.72);
   font-size: 13px;
-  line-height: 1.8;
-}
-
-/* ABOUT */
-
-.about-section {
-  padding: 120px 6%;
-  background: #35101e;
-}
-
-.about-inner {
-  max-width: 780px;
-  margin: auto;
-  text-align: center;
-}
-
-.about-section h2 {
-  margin: 18px 0;
-  font-size: clamp(36px, 4.5vw, 58px);
-  font-weight: 600;
-}
-
-.about-section p {
-  max-width: 610px;
-  margin: auto;
-  color: #ddc9c8;
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-/* FUTURE INTERACTIVE PHOTOBOOTH */
-
-.photobooth-teaser {
-  padding: 95px 6%;
-  background: #4b1b2e;
-  text-align: center;
-}
-
-.photobooth-teaser h2 {
-  margin: 16px 0;
-  font-size: clamp(35px, 4.5vw, 55px);
-  font-weight: 600;
-}
-
-.photobooth-teaser p {
-  max-width: 500px;
-  margin: auto;
-  color: #dfc8c9;
-  font-size: 15px;
   line-height: 1.8;
 }
 
 /* CONTACT */
 
 .contact-section {
-  padding: 115px 20px;
-  background: #270b17;
+  padding: 110px 24px 36px;
+  background: transparent;
   text-align: center;
 }
 
@@ -835,21 +836,85 @@ h3 {
   margin: 18px 0 30px;
   font-size: clamp(38px, 5vw, 60px);
   font-weight: 600;
+  color: var(--cream);
 }
 
 .contact-button {
   display: inline-flex;
   padding: 16px 28px;
   border-radius: 100px;
-  background: var(--cream);
-  color: var(--wine);
+  background: rgba(245, 235, 221, 0.14);
+  color: var(--cream);
+  border: 1px solid rgba(245, 235, 221, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-size: 13px;
   font-weight: 700;
-  transition: transform 0.2s;
+  transition: transform 0.2s, background 0.2s;
 }
 
 .contact-button:hover {
   transform: translateY(-3px);
+  background: rgba(245, 235, 221, 0.26);
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* FULL-BLEED MOONLIT LOTUS POND */
+
+.lotus-pond-section {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  margin: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #060b15 0%, rgba(6, 11, 21, 0.72) 18%, rgba(6, 11, 21, 0.08) 45%, rgba(6, 11, 21, 0.55) 100%),
+    url('/night/lotus-pond.jpg') center 62% / cover no-repeat;
+}
+
+.lotus-pond-overlay {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  text-align: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(10, 18, 32, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.lotus-pond-overlay span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #b7d2f2;
+  margin-bottom: 3px;
+}
+
+.lotus-pond-overlay p {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(245, 235, 221, 0.88);
+}
+
+.lotus-pond-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
 }
 
 footer {
@@ -857,8 +922,9 @@ footer {
   justify-content: space-between;
   gap: 20px;
   padding: 28px 6%;
-  background: #1e0711;
-  color: #d5bfc0;
+  background: rgba(6, 10, 18, 0.82);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(245, 235, 221, 0.72);
   font-size: 12px;
 }
 
@@ -876,6 +942,12 @@ footer {
 
   .food-feature-layout {
     grid-template-columns: 1fr;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .food-feature-copy {
+    padding: 8px 0;
   }
 
   .food-feature-art {
@@ -963,6 +1035,34 @@ footer {
     padding: 23px 18px;
   }
 
+  .food-feature-layout {
+    gap: 10px;
+  }
+
+  .food-feature-copy {
+    padding: 5px 0;
+  }
+
+  .food-feature-logo {
+    width: 135px;
+    height: 135px;
+    margin-bottom: 0;
+  }
+
+  .food-feature-copy h3 {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+
+  .food-feature-lead {
+    font-size: 18px;
+  }
+
+  .food-feature-description {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
   .food-feature-art {
     height: 345px;
   }
@@ -987,10 +1087,15 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .food-gallery {
+  .food-gallery,
+  .orbit-feature .food-gallery {
     grid-template-columns: 1fr;
     gap: 30px;
     padding: 22px 12px;
+  }
+
+  .orbit-feature .food-gallery-phone {
+    width: min(260px, 100%);
   }
 
   .food-gallery-info {
@@ -1003,6 +1108,10 @@ footer {
 
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .lotus-pond-section {
+    height: 400px;
   }
 }
 
@@ -1096,108 +1205,5 @@ footer {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* FOODRESCUE — TYPOGRAPHY & SPACING REFINEMENT */
-
-.food-feature-copy {
-  padding: 12px 0;
-}
-
-.food-feature-logo {
-  width: 155px;
-  height: 155px;
-  object-fit: contain;
-  margin-bottom: 4px;
-}
-
-.food-feature-copy h3 {
-  font-size: clamp(48px, 5.5vw, 72px);
-  font-weight: 700;
-  letter-spacing: -2px;
-  line-height: 1.1;
-  margin: 0 0 14px;
-}
-
-.food-feature-lead {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 1.4;
-  margin-bottom: 16px;
-}
-
-.food-feature-description {
-  font-size: 17px;
-  line-height: 1.65;
-  max-width: 490px;
-  margin-bottom: 18px;
-}
-
-.food-tech {
-  gap: 8px;
-  margin: 18px 0 22px;
-}
-
-.food-tech span {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 9px 15px;
-}
-
-.food-explore-button {
-  font-size: 15px;
-  padding: 16px 25px;
-}
-
-.food-feature-layout {
-  gap: 24px;
-  min-height: 440px;
-}
-
-/* TABLET */
-
-@media (max-width: 1000px) {
-  .food-feature-layout {
-    gap: 12px;
-    min-height: 0;
-  }
-
-  .food-feature-copy {
-    padding: 8px 0;
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 700px) {
-  .food-feature-logo {
-    width: 135px;
-    height: 135px;
-    margin-bottom: 0;
-  }
-
-  .food-feature-copy h3 {
-    font-size: 48px;
-    margin-bottom: 12px;
-  }
-
-  .food-feature-lead {
-    font-size: 18px;
-  }
-
-  .food-feature-description {
-    font-size: 15px;
-    line-height: 1.65;
-  }
-
-  .food-feature-layout {
-    gap: 10px;
-  }
-
-  .food-feature-copy {
-    padding: 5px 0;
   }
 }

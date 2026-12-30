@@ -8,20 +8,22 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #777C4E;
+    background: #060a14;
 }
 
 .olive-background {
     position: absolute;
     inset: 0;
-    background: #777C4E;
+    background:
+        linear-gradient(180deg, rgba(6, 10, 20, 0.34), rgba(6, 10, 20, 0.56)),
+        url('/pond/sky3.webp') center top / cover no-repeat;
     pointer-events: none;
 }
 
 .olive-grain {
     position: absolute;
     inset: 0;
-    opacity: 0.12;
+    opacity: 0.06;
     background-image: radial-gradient(rgba(255, 255, 255, 0.25) 0.6px,
             transparent 0.6px);
     background-size: 5px 5px;

@@ -3,10 +3,13 @@
     margin: 55px auto 0;
     padding: 45px;
     box-sizing: border-box;
-    background: #f5ebdd;
-    color: #481722;
+    background: rgba(16, 26, 44, 0.56);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(245, 235, 221, 0.16);
+    color: #f5ebdd;
     border-radius: 30px;
-    box-shadow: 0 20px 50px #0003;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
     animation: postcard-appear 0.6s ease both;
 }
 
@@ -26,13 +29,14 @@
     text-align: center;
     padding-bottom: 25px;
     margin-bottom: 25px;
-    border-bottom: 1px solid #48172225;
+    border-bottom: 1px solid rgba(245, 235, 221, 0.16);
 }
 
 .feedback-heading>span {
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 3px;
+    color: #b7d2f2;
 }
 
 .feedback-heading h2,
@@ -41,13 +45,13 @@
     font-size: clamp(32px, 4vw, 48px);
     line-height: 1.2;
     margin: 15px 0;
-    color: #481722;
+    color: #f5ebdd;
 }
 
 .feedback-heading p {
     font-size: 14px;
     line-height: 1.6;
-    opacity: 0.8;
+    color: rgba(245, 235, 221, 0.8);
 }
 
 .feedback-form {
@@ -60,26 +64,28 @@
     font-size: 14px;
     font-weight: 600;
     margin-top: 8px;
+    color: #f5ebdd;
 }
 
 .feedback-form input[type="text"],
 .feedback-form textarea {
     width: 100%;
     box-sizing: border-box;
-    background: #fffaf2;
-    border: 1px solid #48172225;
+    background: rgba(245, 235, 221, 0.94);
+    border: 1px solid rgba(245, 235, 221, 0.25);
     border-radius: 18px;
     padding: 16px;
-    color: #481722;
+    color: #260b12;
     font-family: "DM Sans", sans-serif;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .feedback-form input:focus,
 .feedback-form textarea:focus {
-    border-color: #481722;
+    border-color: #c6a47a;
+    box-shadow: 0 0 0 3px rgba(198, 164, 122, 0.22);
 }
 
 .feedback-form textarea {
@@ -90,7 +96,7 @@
 
 .feedback-form input::placeholder,
 .feedback-form textarea::placeholder {
-    color: #48172280;
+    color: rgba(57, 33, 43, 0.55);
 }
 
 .feedback-stars {
@@ -103,21 +109,25 @@
 .feedback-stars .star {
     background: transparent;
     border: none;
-    color: #481722;
+    color: #f5ebdd;
     font-size: 36px;
     padding: 3px;
     cursor: pointer;
-    transition: transform 0.2s;
+    opacity: 0.85;
+    transition: transform 0.2s, color 0.2s, opacity 0.2s;
 }
 
-.feedback-stars .star:hover {
+.feedback-stars .star:hover,
+.feedback-stars .star.active {
+    color: #e6c697;
+    opacity: 1;
     transform: scale(1.2);
 }
 
 .feedback-character-count {
     font-size: 11px;
     text-align: right;
-    opacity: 0.6;
+    color: rgba(245, 235, 221, 0.65);
 }
 
 .feedback-photo-consent {
@@ -125,7 +135,8 @@
     align-items: center;
     gap: 12px;
     padding: 15px;
-    background: #48172208;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(245, 235, 221, 0.12);
     border-radius: 15px;
 }
 
@@ -133,7 +144,7 @@
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    accent-color: #481722;
+    accent-color: #c6a47a;
     cursor: pointer;
 }
 
@@ -141,22 +152,25 @@
     font-size: 12px;
     line-height: 1.6;
     font-weight: 400;
+    color: rgba(245, 235, 221, 0.85);
 }
 
 .feedback-privacy {
     font-size: 11px;
     line-height: 1.7;
     text-align: center;
-    opacity: 0.75;
+    color: rgba(245, 235, 221, 0.72);
     margin: 8px 0;
 }
 
 .feedback-send {
     width: 100%;
-    border: none;
+    border: 1px solid rgba(245, 235, 221, 0.32);
     border-radius: 100px;
     padding: 17px 25px;
-    background: #481722;
+    background: rgba(245, 235, 221, 0.16);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     color: #f5ebdd;
     font-family: "DM Sans", sans-serif;
     font-size: 15px;
@@ -166,7 +180,7 @@
 }
 
 .feedback-send:hover {
-    background: #632536;
+    background: rgba(245, 235, 221, 0.28);
     transform: translateY(-2px);
 }
 
@@ -175,6 +189,7 @@
     font-size: 34px;
     text-align: center;
     margin-top: 25px;
+    color: #f5ebdd;
 }
 
 .feedback-success {
@@ -192,6 +207,7 @@
 .feedback-success p {
     font-size: 15px;
     line-height: 1.7;
+    color: rgba(245, 235, 221, 0.85);
 }
 
 .feedback-success .feedback-send {
@@ -201,7 +217,7 @@
 .feedback-test-notice {
     font-size: 11px;
     text-align: center;
-    opacity: 0.65;
+    color: rgba(245, 235, 221, 0.65);
 }
 
 @media (max-width: 600px) {

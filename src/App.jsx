@@ -14,6 +14,9 @@ const foodPath = '/projects/foodrescue/'
 const orbitPath = '/projects/rsu-orbit/'
 const boothPath = '/photobooth/'
 
+const foodLiveUrl = 'http://localhost:59715/'
+const orbitLiveUrl = 'https://rsu-orbit.vercel.app/'
+
 const foodScreens = [
   {
     image: 'dashboard.png',
@@ -206,7 +209,7 @@ function PhotoStrip() {
       {[1, 2, 3, 4].map((number) => (
         <div className="strip-frame" key={number}>
           <img
-            src={`${boothPath}photo${number}.png`}
+            src={`${boothPath}photo${number}.jpg`}
             alt={`Photobooth portrait ${number}`}
           />
         </div>
@@ -380,16 +383,28 @@ function FoodRescueShowcase() {
             <span>UI/UX</span>
           </div>
 
-          <button
-            className="food-explore-button"
-            type="button"
-            onClick={() => setExpanded(!expanded)}
-            aria-expanded={expanded}
-            aria-controls="food-case-study"
-          >
-            {expanded ? 'Close case study' : 'Explore project'}
-            <span>{expanded ? '↑' : '↗'}</span>
-          </button>
+          <div className="project-action-row">
+            <button
+              className="food-explore-button"
+              type="button"
+              onClick={() => setExpanded(!expanded)}
+              aria-expanded={expanded}
+              aria-controls="food-case-study"
+            >
+              {expanded ? 'Close case study' : 'Explore project'}
+              <span>{expanded ? '↑' : '↗'}</span>
+            </button>
+
+            <a
+              href={foodLiveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="project-live-button"
+            >
+              <span className="live-dot" aria-hidden="true" />
+              Try live app <span>↗</span>
+            </a>
+          </div>
         </div>
 
         <div className="food-feature-art">
@@ -554,6 +569,18 @@ function FoodRescueShowcase() {
               ))}
             </div>
           </div>
+
+          <div className="case-study-cta">
+            <a
+              href={foodLiveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="project-live-button project-live-button--lg"
+            >
+              <span className="live-dot" aria-hidden="true" />
+              Open FoodRescue live app <span>↗</span>
+            </a>
+          </div>
         </div>
       )}
     </article>
@@ -629,16 +656,28 @@ function RsuOrbitShowcase() {
             <span>UI/UX</span>
           </div>
 
-          <button
-            className="food-explore-button"
-            type="button"
-            onClick={() => setExpanded(!expanded)}
-            aria-expanded={expanded}
-            aria-controls="orbit-case-study"
-          >
-            {expanded ? 'Close case study' : 'Explore project'}
-            <span>{expanded ? '↑' : '↗'}</span>
-          </button>
+          <div className="project-action-row">
+            <button
+              className="food-explore-button"
+              type="button"
+              onClick={() => setExpanded(!expanded)}
+              aria-expanded={expanded}
+              aria-controls="orbit-case-study"
+            >
+              {expanded ? 'Close case study' : 'Explore project'}
+              <span>{expanded ? '↑' : '↗'}</span>
+            </button>
+
+            <a
+              href={orbitLiveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="project-live-button"
+            >
+              <span className="live-dot" aria-hidden="true" />
+              Try live app <span>↗</span>
+            </a>
+          </div>
         </div>
 
         <div className="food-feature-art">
@@ -806,6 +845,18 @@ function RsuOrbitShowcase() {
               ))}
             </div>
           </div>
+
+          <div className="case-study-cta">
+            <a
+              href={orbitLiveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="project-live-button project-live-button--lg"
+            >
+              <span className="live-dot" aria-hidden="true" />
+              Open RSU-orbit live app <span>↗</span>
+            </a>
+          </div>
         </div>
       )}
     </article>
@@ -815,78 +866,78 @@ function RsuOrbitShowcase() {
 // INTERACTIVE NIGHT LOTUS POND
 
 function LotusPond() {
-  const canvasRef = useRef(null);
+  const canvasRef = useRef(null)
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let raf;
-    let width = 0;
-    let height = 0;
-    const ripples = [];
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    let raf
+    let width = 0
+    let height = 0
+    const ripples = []
 
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      canvas.width = width * window.devicePixelRatio;
-      canvas.height = height * window.devicePixelRatio;
-      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
-    };
+      const rect = canvas.getBoundingClientRect()
+      width = rect.width
+      height = rect.height
+      canvas.width = width * window.devicePixelRatio
+      canvas.height = height * window.devicePixelRatio
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0)
+    }
 
     const addRipple = (x, y, maxR = 90) => {
-      ripples.push({ x, y, r: 4, maxR, alpha: 0.55 });
-    };
+      ripples.push({ x, y, r: 4, maxR, alpha: 0.55 })
+    }
 
     const onClick = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      addRipple(e.clientX - rect.left, e.clientY - rect.top, 120);
-    };
+      const rect = canvas.getBoundingClientRect()
+      addRipple(e.clientX - rect.left, e.clientY - rect.top, 120)
+    }
 
-    let lastMove = 0;
+    let lastMove = 0
     const onMove = (e) => {
-      const now = performance.now();
-      if (now - lastMove < 140) return;
-      lastMove = now;
-      const rect = canvas.getBoundingClientRect();
-      addRipple(e.clientX - rect.left, e.clientY - rect.top, 55);
-    };
+      const now = performance.now()
+      if (now - lastMove < 140) return
+      lastMove = now
+      const rect = canvas.getBoundingClientRect()
+      addRipple(e.clientX - rect.left, e.clientY - rect.top, 55)
+    }
 
     const draw = () => {
-      ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height)
 
       for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += 1.4;
-        rp.alpha -= 0.008;
+        const rp = ripples[i]
+        rp.r += 1.4
+        rp.alpha -= 0.008
         if (rp.alpha <= 0 || rp.r >= rp.maxR) {
-          ripples.splice(i, 1);
-          continue;
+          ripples.splice(i, 1)
+          continue
         }
-        ctx.beginPath();
-        ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.34, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(220, 236, 255, ${rp.alpha})`;
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
+        ctx.beginPath()
+        ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.34, 0, 0, Math.PI * 2)
+        ctx.strokeStyle = `rgba(220, 236, 255, ${rp.alpha})`
+        ctx.lineWidth = 1.2
+        ctx.stroke()
       }
 
-      raf = requestAnimationFrame(draw);
-    };
+      raf = requestAnimationFrame(draw)
+    }
 
-    resize();
-    window.addEventListener('resize', resize);
-    canvas.addEventListener('click', onClick);
-    canvas.addEventListener('mousemove', onMove);
-    draw();
+    resize()
+    window.addEventListener('resize', resize)
+    canvas.addEventListener('click', onClick)
+    canvas.addEventListener('mousemove', onMove)
+    draw()
 
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
-      canvas.removeEventListener('click', onClick);
-      canvas.removeEventListener('mousemove', onMove);
-    };
-  }, []);
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', resize)
+      canvas.removeEventListener('click', onClick)
+      canvas.removeEventListener('mousemove', onMove)
+    }
+  }, [])
 
   return (
     <section className="lotus-pond-section" aria-label="Moonlit lotus pond">
@@ -896,7 +947,7 @@ function LotusPond() {
       </div>
       <canvas ref={canvasRef} className="lotus-pond-canvas" />
     </section>
-  );
+  )
 }
 
 // MAIN PORTFOLIO
@@ -926,7 +977,7 @@ function App() {
             <article className="project-card playground">
               <div className="project-art">
                 <div className="art-center">
-                  The Little Playground
+                  Coming Soon♡
                 </div>
               </div>
 
@@ -935,7 +986,7 @@ function App() {
                   <span className="project-category">
                     CREATIVE EXPERIMENTS
                   </span>
-                  <h3>The Little Playground</h3>
+                  <h3>Progressing..... </h3>
                   <p>
                     Small experiments in design and code.
                   </p>

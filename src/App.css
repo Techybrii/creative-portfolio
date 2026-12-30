@@ -435,6 +435,13 @@ h3 {
   font-weight: 600;
 }
 
+.project-action-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .food-explore-button {
   display: inline-flex;
   align-items: center;
@@ -456,6 +463,53 @@ h3 {
 .food-explore-button:hover {
   background: rgba(245, 235, 221, 0.26);
   transform: translateY(-2px);
+}
+
+.project-live-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: rgba(245, 235, 221, 0.92);
+  color: #0b1424;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.project-live-button:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+}
+
+.project-live-button--lg {
+  padding: 16px 32px;
+  font-size: 15px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f9e66;
+  box-shadow: 0 0 0 3px rgba(47, 158, 102, 0.22);
+  flex-shrink: 0;
+}
+
+.case-study-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(245, 235, 221, 0.14);
 }
 
 .food-feature-art {
@@ -802,7 +856,7 @@ h3 {
   display: flex;
   justify-content: space-between;
   gap: 15px;
-  padding: 24px 5px 35px;
+  padding: 24px 5px 12px;
 }
 
 .project-category {
@@ -1198,6 +1252,14 @@ footer {
 
   .scroll-cue {
     display: none;
+  }
+
+  .project-live-button {
+    transition: none;
+  }
+
+  .project-live-button:hover {
+    transform: none;
   }
 
   *,
